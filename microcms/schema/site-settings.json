@@ -1,0 +1,72 @@
+{
+  "apiFields": [
+    {
+      "fieldId": "siteName",
+      "name": "Site name",
+      "kind": "text",
+      "description": "Shown in the header and browser tab",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 1,
+          "max": 40
+        }
+      }
+    },
+    {
+      "fieldId": "description",
+      "name": "Site description",
+      "kind": "textArea",
+      "description": "Default meta description (max 160 characters)",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 1,
+          "max": 160
+        }
+      }
+    },
+    {
+      "fieldId": "defaultOgImage",
+      "name": "Default OG image",
+      "kind": "media",
+      "description": "Used when a page has no image of its own",
+      "required": false
+    },
+    {
+      "fieldId": "heroTitle",
+      "name": "Hero title",
+      "kind": "text",
+      "description": "Headline on the home page",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 1,
+          "max": 80
+        }
+      }
+    },
+    {
+      "fieldId": "heroText",
+      "name": "Hero text",
+      "kind": "textArea",
+      "description": "Supporting copy under the headline",
+      "required": false,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 1,
+          "max": 200
+        }
+      }
+    },
+    {
+      "fieldId": "featuredPosts",
+      "name": "Featured posts",
+      "kind": "relationList",
+      "description": "Hand-picked posts for the home page",
+      "required": false,
+      "referencedApiEndpoint": "blogs"
+    }
+  ],
+  "customFields": []
+}

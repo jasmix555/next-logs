@@ -1,0 +1,72 @@
+{
+  "apiFields": [
+    {
+      "fieldId": "name",
+      "name": "Name",
+      "kind": "text",
+      "description": "Author display name",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 1,
+          "max": 50
+        }
+      }
+    },
+    {
+      "fieldId": "role",
+      "name": "Role",
+      "kind": "text",
+      "description": "Job title, e.g. Design Engineer",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 1,
+          "max": 60
+        }
+      }
+    },
+    {
+      "fieldId": "avatar",
+      "name": "Avatar",
+      "kind": "media",
+      "description": "Square image, at least 200x200",
+      "required": false
+    },
+    {
+      "fieldId": "bio",
+      "name": "Bio",
+      "kind": "textArea",
+      "description": "Short introduction (max 300 characters)",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 1,
+          "max": 300
+        }
+      }
+    },
+    {
+      "fieldId": "xUrl",
+      "name": "X URL",
+      "kind": "text",
+      "description": "Full URL starting with https://",
+      "required": false
+    },
+    {
+      "fieldId": "githubUrl",
+      "name": "GitHub URL",
+      "kind": "text",
+      "description": "Full URL starting with https://",
+      "required": false
+    },
+    {
+      "fieldId": "websiteUrl",
+      "name": "Website URL",
+      "kind": "text",
+      "description": "Full URL starting with https://",
+      "required": false
+    }
+  ],
+  "customFields": []
+}

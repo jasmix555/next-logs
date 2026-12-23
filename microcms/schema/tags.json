@@ -1,0 +1,19 @@
+{
+  "apiFields": [
+    {
+      "fieldId": "name",
+      "name": "Tag name",
+      "kind": "text",
+      "description": "Short tag label (max 30 characters, must be unique)",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 1,
+          "max": 30
+        }
+      },
+      "isUnique": true
+    }
+  ],
+  "customFields": []
+}

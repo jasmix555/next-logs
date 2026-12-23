@@ -1,0 +1,425 @@
+{
+  "apiFields": [
+    {
+      "fieldId": "title",
+      "name": "Title",
+      "kind": "text",
+      "description": "Post title (max 120 characters)",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 1,
+          "max": 120
+        }
+      }
+    },
+    {
+      "fieldId": "excerpt",
+      "name": "Excerpt",
+      "kind": "textArea",
+      "description": "Summary used in lists and meta description (max 200 characters)",
+      "required": true,
+      "textSizeLimitValidation": {
+        "textSize": {
+          "min": 1,
+          "max": 200
+        }
+      }
+    },
+    {
+      "fieldId": "eyecatch",
+      "name": "Eyecatch image",
+      "kind": "media",
+      "description": "Used in post lists and as the OG image (1200x630 recommended, optional)",
+      "required": false
+    },
+    {
+      "fieldId": "category",
+      "name": "Category",
+      "kind": "relation",
+      "description": "The one category this post belongs to",
+      "required": true,
+      "referencedApiEndpoint": "categories"
+    },
+    {
+      "fieldId": "tags",
+      "name": "Tags",
+      "kind": "relationList",
+      "description": "Topics covered by this post",
+      "required": false,
+      "referencedApiEndpoint": "tags"
+    },
+    {
+      "fieldId": "author",
+      "name": "Author",
+      "kind": "relation",
+      "description": "Who wrote the post",
+      "required": true,
+      "referencedApiEndpoint": "authors"
+    },
+    {
+      "fieldId": "relatedPosts",
+      "name": "Related posts",
+      "kind": "relationList",
+      "description": "Posts to suggest at the end",
+      "required": false,
+      "referencedApiEndpoint": null
+    },
+    {
+      "fieldId": "featured",
+      "name": "Featured",
+      "kind": "boolean",
+      "description": "Turn on to show this post in the featured section on the home page",
+      "required": false
+    },
+    {
+      "fieldId": "difficulty",
+      "name": "Difficulty",
+      "kind": "select",
+      "description": "How much prior knowledge the reader needs",
+      "required": true,
+      "selectItems": [
+        {
+          "value": "beginner"
+        },
+        {
+          "value": "intermediate"
+        },
+        {
+          "value": "advanced"
+        }
+      ],
+      "multipleSelect": false
+    },
+    {
+      "fieldId": "readingTime",
+      "name": "Reading time (minutes)",
+      "kind": "number",
+      "description": "Estimated minutes to read (whole number)",
+      "required": true
+    },
+    {
+      "fieldId": "body",
+      "name": "Body",
+      "kind": "repeater",
+      "description": "Build the article from blocks",
+      "required": true,
+      "customFieldIds": [
+        "richText",
+        "codeBlock",
+        "callout",
+        "imageWithCaption",
+        "quote",
+        "linkCard"
+      ]
+    },
+    {
+      "fieldId": "seo",
+      "name": "SEO",
+      "kind": "custom",
+      "description": "Search and social overrides",
+      "required": false,
+      "customFieldId": "seo"
+    }
+  ],
+  "customFields": [
+    {
+      "fieldId": "richText",
+      "name": "Rich text",
+      "fieldOrderByColumn": [
+        [
+          "content"
+        ]
+      ],
+      "fields": [
+        {
+          "fieldId": "content",
+          "name": "Content",
+          "kind": "richEditorV2",
+          "description": "Body copy with headings, lists and links",
+          "required": true
+        }
+      ]
+    },
+    {
+      "fieldId": "codeBlock",
+      "name": "Code block",
+      "fieldOrderByColumn": [
+        [
+          "filename",
+          "language",
+          "code"
+        ]
+      ],
+      "fields": [
+        {
+          "fieldId": "filename",
+          "name": "Filename",
+          "kind": "text",
+          "description": "Optional, shown above the code",
+          "required": false
+        },
+        {
+          "fieldId": "language",
+          "name": "Language",
+          "kind": "select",
+          "description": "Used for syntax highlighting",
+          "required": true,
+          "selectItems": [
+            {
+              "value": "ts"
+            },
+            {
+              "value": "tsx"
+            },
+            {
+              "value": "js"
+            },
+            {
+              "value": "css"
+            },
+            {
+              "value": "html"
+            },
+            {
+              "value": "json"
+            },
+            {
+              "value": "bash"
+            }
+          ],
+          "multipleSelect": false
+        },
+        {
+          "fieldId": "code",
+          "name": "Code",
+          "kind": "textArea",
+          "description": "Paste the source code",
+          "required": true
+        }
+      ]
+    },
+    {
+      "fieldId": "callout",
+      "name": "Callout",
+      "fieldOrderByColumn": [
+        [
+          "type",
+          "title",
+          "text"
+        ]
+      ],
+      "fields": [
+        {
+          "fieldId": "type",
+          "name": "Type",
+          "kind": "select",
+          "description": "Visual style of the box",
+          "required": true,
+          "selectItems": [
+            {
+              "value": "info"
+            },
+            {
+              "value": "warning"
+            },
+            {
+              "value": "tip"
+            }
+          ],
+          "multipleSelect": false
+        },
+        {
+          "fieldId": "title",
+          "name": "Title",
+          "kind": "text",
+          "description": "Optional heading",
+          "required": false
+        },
+        {
+          "fieldId": "text",
+          "name": "Text",
+          "kind": "textArea",
+          "description": "Message inside the box",
+          "required": true
+        }
+      ]
+    },
+    {
+      "fieldId": "imageWithCaption",
+      "name": "Image with caption",
+      "fieldOrderByColumn": [
+        [
+          "image",
+          "alt",
+          "caption",
+          "width"
+        ]
+      ],
+      "fields": [
+        {
+          "fieldId": "image",
+          "name": "Image",
+          "kind": "media",
+          "description": "The picture to show",
+          "required": true
+        },
+        {
+          "fieldId": "alt",
+          "name": "Alt text",
+          "kind": "text",
+          "description": "Describe the image for screen readers",
+          "required": true
+        },
+        {
+          "fieldId": "caption",
+          "name": "Caption",
+          "kind": "text",
+          "description": "Optional text under the image",
+          "required": false
+        },
+        {
+          "fieldId": "width",
+          "name": "Width",
+          "kind": "select",
+          "description": "How wide the image is displayed",
+          "required": true,
+          "selectItems": [
+            {
+              "value": "normal"
+            },
+            {
+              "value": "wide"
+            },
+            {
+              "value": "full"
+            }
+          ],
+          "multipleSelect": false
+        }
+      ]
+    },
+    {
+      "fieldId": "quote",
+      "name": "Quote",
+      "fieldOrderByColumn": [
+        [
+          "text",
+          "source",
+          "sourceUrl"
+        ]
+      ],
+      "fields": [
+        {
+          "fieldId": "text",
+          "name": "Quote text",
+          "kind": "textArea",
+          "description": "The quoted words",
+          "required": true
+        },
+        {
+          "fieldId": "source",
+          "name": "Source",
+          "kind": "text",
+          "description": "Who or what is quoted",
+          "required": false
+        },
+        {
+          "fieldId": "sourceUrl",
+          "name": "Source URL",
+          "kind": "text",
+          "description": "Link to the original",
+          "required": false
+        }
+      ]
+    },
+    {
+      "fieldId": "linkCard",
+      "name": "Link card",
+      "fieldOrderByColumn": [
+        [
+          "title",
+          "url",
+          "description"
+        ]
+      ],
+      "fields": [
+        {
+          "fieldId": "title",
+          "name": "Title",
+          "kind": "text",
+          "description": "Title of the linked page",
+          "required": true
+        },
+        {
+          "fieldId": "url",
+          "name": "URL",
+          "kind": "text",
+          "description": "Full URL starting with https://",
+          "required": true
+        },
+        {
+          "fieldId": "description",
+          "name": "Description",
+          "kind": "textArea",
+          "description": "One or two sentences about the link",
+          "required": false
+        }
+      ]
+    },
+    {
+      "fieldId": "seo",
+      "name": "SEO",
+      "fieldOrderByColumn": [
+        [
+          "metaTitle",
+          "metaDescription",
+          "ogImage",
+          "noindex"
+        ]
+      ],
+      "fields": [
+        {
+          "fieldId": "metaTitle",
+          "name": "Meta title",
+          "kind": "text",
+          "description": "Overrides the post title (max 60 characters)",
+          "required": false,
+          "textSizeLimitValidation": {
+            "textSize": {
+              "min": 1,
+              "max": 60
+            }
+          }
+        },
+        {
+          "fieldId": "metaDescription",
+          "name": "Meta description",
+          "kind": "textArea",
+          "description": "Overrides the excerpt (max 160 characters)",
+          "required": false,
+          "textSizeLimitValidation": {
+            "textSize": {
+              "min": 1,
+              "max": 160
+            }
+          }
+        },
+        {
+          "fieldId": "ogImage",
+          "name": "OG image",
+          "kind": "media",
+          "description": "Overrides the eyecatch for social cards",
+          "required": false
+        },
+        {
+          "fieldId": "noindex",
+          "name": "Hide from search engines",
+          "kind": "boolean",
+          "description": "Turn on to add noindex",
+          "required": false
+        }
+      ]
+    }
+  ]
+}
