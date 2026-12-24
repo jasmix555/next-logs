@@ -1,3 +1,6 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
+import { revalidateTag } from "next/cache";
+import { env } from "@/config/env";
 /**
  * [JASON WRITES]
  * TODO: the microCMS webhook calls this after content changes.
@@ -14,5 +17,26 @@
  * node_modules/next/dist/docs/app/api-reference/functions/revalidateTag.md
  */
 export async function POST(request: Request) {
-  return new Response("Not implemented", { status: 501 });
+  const body = await request.text();
+  const signature = request.headers.get("X-MICROCMS-Signature");
+
+  const expected = createHmac("sha256", env.webhookSecret)
+    .update(body)
+    .digest("hex");
+
+  const a = Buffer.from(signature ?? "");
+  const b = Buffer.from(expected);
+
+  if (a.length !== b.length || !timingSafeEqual(a, b)) {
+    return new Response("Wrong stamp", { status: 401 });
+  }
+
+  const { api, id } = JSON.parse(body) as { api: string; id: string | null };
+
+  const tag = api === "blogs" ? "posts" : api;
+  revalidateTag(tag, { expire: 0 });
+
+  if (id) revalidateTag(id, { expire: 0 });
+
+  return new Response(`Refreshed ${tag}`);
 }

@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next Logs
 
-## Getting Started
+A blog built to learn Next.js (App Router) with microCMS.
 
-First, run the development server:
+## Run it
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. `npm install`
+2. Create `.env.local`:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   | Name                      | What it is                                            |
+   | ------------------------- | ----------------------------------------------------- |
+   | `MICROCMS_SERVICE_DOMAIN` | your microCMS service name                            |
+   | `MICROCMS_API_KEY`        | read-only key, used by the site                       |
+   | `MICROCMS_SEED_API_KEY`   | separate key that can write, only for the seed script |
+   | `PREVIEW_SECRET`          | random text that protects draft preview               |
+   | `MICROCMS_WEBHOOK_SECRET` | random text shared with the microCMS webhook          |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   `SITE_URL` is optional. Set it to the public address when the site is online.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. `npm run dev`, then open <http://localhost:3000>
 
-## Learn More
+## Commands
 
-To learn more about Next.js, take a look at the following resources:
+| Command             | Does                                                   |
+| ------------------- | ------------------------------------------------------ |
+| `npm run build`     | build for production                                   |
+| `npm run lint`      | code rules                                             |
+| `npm run typecheck` | type errors                                            |
+| `npm test`          | tests for cleaning up rich text                        |
+| `npm run seed`      | fill microCMS with example content (safe to run again) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How it is organised
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`src/app` (pages) uses `src/features` (blog, author, category), which uses `src/components`, `src/lib` and `src/config`. The arrows only go that way. Pages never call microCMS directly.
 
-## Deploy on Vercel
+## Draft preview and refresh
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Preview:** set the screen preview URL in microCMS to
+  `<site>/api/draft?secret=<PREVIEW_SECRET>&slug={CONTENT_ID}&draftKey={DRAFT_KEY}`
+- **Refresh:** add a custom webhook in microCMS pointing to `<site>/api/revalidate`, with the same secret as `MICROCMS_WEBHOOK_SECRET`. This needs a public address, so it cannot reach `localhost`.

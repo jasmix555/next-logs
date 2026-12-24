@@ -37,7 +37,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}
     >
       {/* Browser extensions add attributes to <body> before React loads. This covers only body's own attributes, not its children. */}
-      <body className="flex min-h-full flex-col font-sans" suppressHydrationWarning>
+      <body
+        className="flex min-h-full flex-col font-sans"
+        suppressHydrationWarning
+      >
         <SiteHeader />
         {children}
       </body>
