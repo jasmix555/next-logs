@@ -6,6 +6,8 @@ export { getPostsByCategory } from "./api/get-posts-by-category";
 export { getRelatedPosts } from "./api/get-related-posts";
 export { getSiteSettings } from "./api/get-site-settings";
 export { getTag } from "./api/get-tag";
+export { listHref, sorts, toSort } from "./lib/sorts";
+export { FilterBar } from "./components/filter-bar";
 export { BodyRenderer } from "./components/body-renderer";
 export { FeaturedPosts } from "./components/featured-posts";
 export { PostList } from "./components/post-list";

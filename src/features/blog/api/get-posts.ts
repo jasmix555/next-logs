@@ -10,6 +10,7 @@ type Options = {
   q?: string;
   filters?: string;
   ids?: string[];
+  orders?: string;
 };
 
 // The arguments are part of the cache key: each combination is cached separately.
@@ -19,6 +20,7 @@ export async function getPosts({
   q,
   filters,
   ids,
+  orders = "-publishedAt",
 }: Options = {}): Promise<MicroCMSList<PostSummary>> {
   "use cache";
   cacheLife("hours");
@@ -26,7 +28,7 @@ export async function getPosts({
 
   return microcmsGet<MicroCMSList<PostSummary>>("blogs", {
     fields: "id,title,excerpt,category,eyecatch,publishedAt,readingTime",
-    orders: "-publishedAt",
+    orders,
     limit,
     offset: (page - 1) * limit,
     ...(q && { q }),

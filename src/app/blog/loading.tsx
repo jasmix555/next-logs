@@ -9,6 +9,11 @@ export default function Loading() {
       </h1>
       <div className="mt-8">
         <SearchForm />
+        {/* same height as the filter and sort buttons */}
+        <div aria-hidden className="mt-6 space-y-3">
+          <div className="h-[106px] rounded-lg bg-line sm:h-[30px]" />
+          <div className="h-[30px] w-72 rounded-lg bg-line" />
+        </div>
         <PostListSkeleton />
       </div>
     </LoadingMain>

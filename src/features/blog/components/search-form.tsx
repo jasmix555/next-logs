@@ -1,9 +1,22 @@
 import Form from "next/form";
 
 // A GET form: submitting puts ?q= in the URL, so results can be shared.
-export function SearchForm({ query }: { query?: string }) {
+export function SearchForm({
+  query,
+  category,
+  sort,
+}: {
+  query?: string;
+  category?: string;
+  sort?: string | string[];
+}) {
   return (
     <Form action="/blog" className="flex gap-2">
+      {/* keep the chosen filter and sort when searching */}
+      {category && <input type="hidden" name="category" value={category} />}
+      {typeof sort === "string" && (
+        <input type="hidden" name="sort" value={sort} />
+      )}
       <input
         type="search"
         name="q"
