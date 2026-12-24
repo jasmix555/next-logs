@@ -30,6 +30,12 @@ export function prepareBody(blocks: Block[]) {
         a: ["href", "target", "rel"],
         img: ["src", "alt", "width", "height"],
       },
+      transformTags: {
+        a: sanitizeHtml.simpleTransform("a", {
+          target: "_blank",
+          rel: "noopener noreferrer",
+        }),
+      },
     }).replace(
       /<h([23])>([\s\S]*?)<\/h\1>/g,
       (_, level: string, inner: string) => {

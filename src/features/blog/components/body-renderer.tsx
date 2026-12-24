@@ -51,7 +51,13 @@ export function BodyRenderer({ blocks }: { blocks: Block[] }) {
           <p>{block.text}</p>
           <footer>
             {block.sourceUrl ? (
-              <a href={block.sourceUrl}>{block.source}</a>
+              <a
+                href={block.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {block.source}
+              </a>
             ) : (
               <p>{block.source}</p>
             )}
@@ -63,6 +69,8 @@ export function BodyRenderer({ blocks }: { blocks: Block[] }) {
         <a
           key={index}
           href={block.url}
+          target="_blank"
+          rel="noopener noreferrer"
           className="my-6 block rounded-lg border border-neutral-200 p-4 hover:bg-neutral-100"
         >
           <p className="font-semibold">{block.title}</p>
