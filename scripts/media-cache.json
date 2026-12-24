@@ -15,5 +15,16 @@
   "design-tokens-tailwind-v4": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/793c44b111cf467081a6708aff906223/design-tokens-tailwind-v4.jpg",
   "readable-line-height": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/d958546b5fed45e4936a882d2bc830b3/readable-line-height.jpg",
   "testing-what-users-see": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/7f20138d7eb6478cb2fb31feaa44e793/testing-what-users-see.jpg",
-  "view-transitions-notes": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/795ba92a55ac409f8c533f49c61224a4/view-transitions-notes.jpg"
+  "view-transitions-notes": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/795ba92a55ac409f8c533f49c61224a4/view-transitions-notes.jpg",
+  "connecting-to-an-api": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/795d0865e0b346c5a53fd61d1f68ac3c/connecting-to-an-api.jpg",
+  "feature-folder-structure": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/0b77e96e02b146f99f985adc4da1892e/feature-folder-structure.jpg",
+  "why-typescript": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/884c8fe58efe49088e819597c1466f43/why-typescript.jpg",
+  "javascript-async-await": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/1e1dd9b3206a477d85c5e0abc2c7b1dd/javascript-async-await.jpg",
+  "semantic-html": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/1250265e1d5f4536b06cb68d828cb5a1/semantic-html.jpg",
+  "react-state-and-rendering": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/76b631ec05924b0ea89c00fd513b839e/react-state-and-rendering.jpg",
+  "flexbox-and-grid": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/09aa07de7fc744029bb051c9639624c1/flexbox-and-grid.jpg",
+  "animation-motion-gsap": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/7e60fb9685ab45afb3cf1bfaa9f1dbef/animation-motion-gsap.jpg",
+  "git-push-pull-fetch": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/ba602783d1224c9bb61103ac6228c9c7/git-push-pull-fetch.jpg",
+  "git-branches": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/a7f408746fe24e4f84b792fc772cd504/git-branches.jpg",
+  "git-commit-rules": "https://images.microcms-assets.io/assets/02378b3b79db49c28a0979983fad6a7a/62ba74bbfb1c4bcc8088796a2c6533c7/git-commit-rules.jpg"
 }

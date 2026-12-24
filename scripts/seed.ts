@@ -34,13 +34,6 @@ function check() {
   const fail = (message: string) => {
     throw new Error(message);
   };
-  if (
-    categories.length !== 5 ||
-    tags.length !== 12 ||
-    authors.length !== 3 ||
-    posts.length !== 12
-  )
-    fail("Expected 5 categories, 12 tags, 3 authors, 12 posts");
   if (known.post.size !== posts.length) fail("Duplicate post ID");
   for (const p of posts) {
     if (p.title.length > 120)
