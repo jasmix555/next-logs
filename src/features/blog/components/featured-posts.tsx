@@ -9,7 +9,7 @@ export function FeaturedPosts({ posts }: { posts: PostSummary[] }) {
     <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
       {posts.map((post) => (
         <li key={post.id}>
-          <Lift>
+          <Lift className="relative">
             {post.eyecatch && (
               <Image
                 src={post.eyecatch.url}
@@ -22,7 +22,10 @@ export function FeaturedPosts({ posts }: { posts: PostSummary[] }) {
               />
             )}
             <h3 className="mb-3 font-display text-xl leading-snug font-bold tracking-tight text-balance">
-              <Link href={`/blog/${post.id}`} className="hover:underline">
+              <Link
+                href={`/blog/${post.id}`}
+                className="after:absolute after:inset-0 hover:underline"
+              >
                 {post.title}
               </Link>
             </h3>

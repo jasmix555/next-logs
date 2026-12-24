@@ -11,7 +11,7 @@ export function PostMeta({ post }: { post: PostSummary }) {
     <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
       <Link
         href={`/category/${post.category.id}`}
-        className="font-medium text-foreground hover:underline"
+        className="relative z-10 font-medium text-foreground hover:underline"
       >
         {post.category.name}
       </Link>

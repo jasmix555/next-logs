@@ -14,7 +14,7 @@ export function PostList({ posts }: { posts: PostSummary[] }) {
       {posts.map((post) => (
         <li key={post.id} className="py-8">
           <Lift>
-            <article className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
+            <article className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
               {post.eyecatch && (
                 <Image
                   src={post.eyecatch.url}
@@ -27,7 +27,10 @@ export function PostList({ posts }: { posts: PostSummary[] }) {
               )}
               <div className="max-w-xl">
                 <h3 className="font-display text-xl leading-snug font-bold tracking-tight text-balance sm:text-2xl">
-                  <Link href={`/blog/${post.id}`} className="hover:underline">
+                  <Link
+                    href={`/blog/${post.id}`}
+                    className="after:absolute after:inset-0 hover:underline"
+                  >
                     {post.title}
                   </Link>
                 </h3>

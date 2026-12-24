@@ -14,3 +14,7 @@ export { SearchForm } from "./components/search-form";
 export { TableOfContents } from "./components/table-of-contents";
 export { prepareBody } from "./lib/prepare-body";
 export type * from "./types";
+export {
+  FeaturedPostsSkeleton,
+  PostListSkeleton,
+} from "./components/skeletons";
